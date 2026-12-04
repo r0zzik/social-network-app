@@ -1,0 +1,119 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-md;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+
+        .modal__window {
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(2px);
+    }
+
+    &__window {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        @include card($shadow: $shadow-left-info, $radius: $radius-lg, $padding: $space-xl);
+        transform: translateY(-12px) scale(0.97);
+        transition: transform 0.25s ease;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $space-lg;
+    }
+
+    &__title {
+        @include heading-lg;
+    }
+
+    &__close {
+        background: none;
+        border: none;
+        font-size: $fs-lg;
+        line-height: 1;
+        color: $text-muted;
+        @include link-interactive;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: $space-lg;
+    }
+}
+
+.settings-group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    &__label {
+        font-weight: $fw-medium;
+    }
+
+    &__options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $space-sm;
+    }
+
+    &__colors {
+        display: flex;
+        gap: $space-md;
+    }
+}
+
+.theme-btn {
+    @include btn-style;
+
+    &.is-active {
+        border-color: $text-accent;
+        color: $text-accent;
+        background-color: $bg-card;
+    }
+}
+
+.color-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &--blue  { background-color: $accent-blue; }
+    &--red { background-color: $accent-red; }
+    &--green { background-color: $accent-green; }
+
+    &:hover {
+        transform: scale(1.1);
+    }
+
+    &.is-active {
+        box-shadow: 0 0 0 2px $bg-card, 0 0 0 4px $text-accent;
+    }
+}

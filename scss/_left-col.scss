@@ -3,20 +3,20 @@
 
 
 .left-col {
-    @include card($shadow: $shadow-left-col, $radius: $radius-lg, $padding: 16px 16px 50px);
-    gap: 22px;
+    @include card($shadow: $shadow-left-col, $radius: $radius-lg, $padding: $space-md $space-md $space-2xl);
+    gap: 20px;
 }
 
 .profile-card {
-    @include card($shadow: $shadow-left-info, $radius: $radius-lg, $padding: 24px 28px);
+    @include card($shadow: $shadow-left-info, $radius: $radius-lg, $padding: $space-xl);
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: $space-lg;
 
     &__top {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: $space-lg;
     }
 
     &__avatar {
@@ -28,7 +28,7 @@
     }
 
     &__name {
-        @include heading-lg($text-main);
+        @include heading-lg($color: $text-main, $weight: $fw-medium);
         overflow-wrap: break-word;
     }
 }
@@ -36,19 +36,23 @@
 .left-card {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: $space-lg;
 
     &__title {
-        @include heading-lg($weight: $fw-semibold);
+        @include heading-lg;
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: $space-xs;
+
+        svg {
+            flex-shrink: 0;
+        }
     }
 
     &__list {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: $space-lg;
     }
 
     &__link {

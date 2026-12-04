@@ -16,10 +16,11 @@ body {
     font-weight: $fw-regular;
     color: $text-main;
     background-color: $bg-main;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .main {
-    padding: 28px 0 40px;
+    padding: $space-xl 0 40px;
 
     &__container {
         max-width: 1140px;
@@ -27,7 +28,7 @@ body {
         padding: 0 15px;
         display: grid;
         grid-template-columns: 330px 1fr 330px;
-        gap: 15px;
+        gap: $space-md;
         align-items: start;
     }
 }

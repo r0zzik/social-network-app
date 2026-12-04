@@ -2,9 +2,9 @@
 @use 'mixins' as *;
 
 .feed {
-    gap: 15px;
+    gap: $space-md;
 }
 
 .post {
-    @include card($shadow: none, $radius: $radius-sm, $padding: 24px 17px 23px);
+    @include card($shadow: none, $radius: $radius-sm, $padding: $space-xl $space-lg);
 }

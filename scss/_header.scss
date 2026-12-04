@@ -6,33 +6,33 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    @include card($shadow: $shadow-header, $radius: 0, $padding: 0 15px);
+    @include card($shadow: $shadow-header, $radius: 0, $padding: 0 $space-md);
 
     &__inner {
         height: 80px;
         max-width: 1440px;
         margin: 0 auto;
-        padding: 0 50px;
+        padding: 0 48px;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
 
     &__logo {
-        @include heading-lg($weight: $fw-semibold);
+        @include heading-lg;
         @include link-interactive;
     }
 
     &__nav {
         display: flex;
         align-items: center;
-        gap: 47px;
+        gap: $space-3xl;
     }
 
     &__link {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: $space-xs;
         font-size: $fs-md;
         font-weight: $fw-medium;
         color: $text-accent;

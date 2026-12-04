@@ -1,22 +1,67 @@
-// Цвета
-$bg-main: #F5F5F5;
-$bg-card: #ffffff;
-$text-accent: #3185FC;
-$text-main: #545261;
-$text-muted: #9A9A9A;
+// Базовые цвета акцентов
+$accent-blue: #36687A;
+$accent-red: #9E0F20;
+$accent-green: #15803D;
 
-// Границы и разделители
-$border-divider: #d8d8d8;
+$accent-blue-dark: #68A2B8;
+$accent-red-dark: #EF4444;
+$accent-green-dark: #4ADE80;
+
+// 1. Светлая тема (по умолчанию)
+:root {
+    --bg-main: #F5F6F8;
+    --bg-card: #FFFFFF;
+    --text-main: #1F2937;
+    --text-muted: #8C8D96;
+    --border-divider: #E5E7EB;
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --text-accent: #{$accent-blue};
+}
+
+[data-accent="red"] {
+    --text-accent: #{$accent-red};
+}
+
+[data-accent="green"] {
+    --text-accent: #{$accent-green};
+}
+
+// 2. Тёмная тема
+[data-theme="dark"] {
+    --bg-main: #121316;
+    --bg-card: #1C1E24;
+    --text-main: #E5E7EB;
+    --text-muted: #9CA3AF;
+    --border-divider: #2D3039;
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --text-accent: #{$accent-blue-dark};
+}
+
+[data-theme="dark"][data-accent="red"] {
+    --text-accent: #{$accent-red-dark};
+}
+
+[data-theme="dark"][data-accent="green"] {
+    --text-accent: #{$accent-green-dark};
+}
+
+// 3. SCSS-переменные цветов
+$bg-main: var(--bg-main);
+$bg-card: var(--bg-card);
+$text-accent: var(--text-accent);
+$text-main: var(--text-main);
+$text-muted: var(--text-muted);
+$border-divider: var(--border-divider);
+
+// Тени
+$shadow-header: var(--shadow-card);
+$shadow-left-col: var(--shadow-card);
+$shadow-left-info: var(--shadow-card);
+$shadow-right-col: var(--shadow-card);
 
 // Скругления
 $radius-lg: 20px;
 $radius-sm: 10px;
-
-// Тени
-$shadow-header: 0 4px 4px 0 #e3e3e3;
-$shadow-left-col: 0 4px 4px 0 #e7e7e7;
-$shadow-left-info: 1px 1px 8px 5px #e7e7e7;
-$shadow-right-col: 0 4px 4px 0 #e8e8e8;
 
 // Шрифты
 $font-main: 'Inter', sans-serif;
@@ -26,6 +71,16 @@ $fw-medium: 500;
 $fw-semibold: 600;
 
 // Размеры шрифтов
+$fs-xs: 12px;   // мелкий текст (время сообщений, даты)
 $fs-base: 16px; // основной текст
 $fs-md: 18px;   // ссылки в шапке
 $fs-lg: 26px;   // логотип, имя и заголовки разделов
+
+// Стандартизированные отступы (шаг 4px)
+$space-xs: 8px;
+$space-sm: 12px;
+$space-md: 16px;
+$space-lg: 20px;
+$space-xl: 24px;
+$space-2xl: 32px;
+$space-3xl: 48px;
