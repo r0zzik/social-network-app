@@ -1,0 +1,58 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+
+.left-col {
+    @include card($shadow: $shadow-left-col, $radius: $radius-lg, $padding: 16px 16px 50px);
+    gap: 22px;
+}
+
+.profile-card {
+    @include card($shadow: $shadow-left-info, $radius: $radius-lg, $padding: 24px 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    &__top {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    &__avatar {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    &__name {
+        @include heading-lg($text-main);
+        overflow-wrap: break-word;
+    }
+}
+
+.left-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    &__title {
+        @include heading-lg($weight: $fw-semibold);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__link {
+        color: $text-accent;
+        @include link-interactive;
+    }
+}

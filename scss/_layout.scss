@@ -1,0 +1,40 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-main;
+    font-size: $fs-base;
+    line-height: 1.2;
+    font-weight: $fw-regular;
+    color: $text-main;
+    background-color: $bg-main;
+}
+
+.main {
+    padding: 28px 0 40px;
+
+    &__container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 15px;
+        display: grid;
+        grid-template-columns: 330px 1fr 330px;
+        gap: 15px;
+        align-items: start;
+    }
+}
+
+.left-col,
+.feed,
+.right-col {
+    display: flex;
+    flex-direction: column;
+}

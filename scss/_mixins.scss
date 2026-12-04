@@ -1,0 +1,30 @@
+@use 'vars' as *;
+
+@mixin card($shadow: none, $radius: $radius-lg, $padding: 20px) {
+    background-color: $bg-card;
+    border-radius: $radius;
+    padding: $padding;
+    box-shadow: $shadow;
+}
+
+@mixin link-interactive($hover-color: $text-accent) {
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+
+    @media (hover: hover) {
+        &:hover {
+            color: $hover-color;
+        }
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+@mixin heading-lg($color: $text-accent, $weight: $fw-medium) {
+    font-size: $fs-lg;
+    font-weight: $weight;
+    color: $color;
+}

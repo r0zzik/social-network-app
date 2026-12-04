@@ -1,0 +1,10 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.feed {
+    gap: 15px;
+}
+
+.post {
+    @include card($shadow: none, $radius: $radius-sm, $padding: 24px 17px 23px);
+}

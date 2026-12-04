@@ -1,0 +1,31 @@
+// Цвета
+$bg-main: #F5F5F5;
+$bg-card: #ffffff;
+$text-accent: #3185FC;
+$text-main: #545261;
+$text-muted: #9A9A9A;
+
+// Границы и разделители
+$border-divider: #d8d8d8;
+
+// Скругления
+$radius-lg: 20px;
+$radius-sm: 10px;
+
+// Тени
+$shadow-header: 0 4px 4px 0 #e3e3e3;
+$shadow-left-col: 0 4px 4px 0 #e7e7e7;
+$shadow-left-info: 1px 1px 8px 5px #e7e7e7;
+$shadow-right-col: 0 4px 4px 0 #e8e8e8;
+
+// Шрифты
+$font-main: 'Inter', sans-serif;
+
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+
+// Размеры шрифтов
+$fs-base: 16px; // основной текст
+$fs-md: 18px;   // ссылки в шапке
+$fs-lg: 26px;   // логотип, имя и заголовки разделов

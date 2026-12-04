@@ -1,0 +1,112 @@
+@use 'vars' as *;
+@use 'mixins' as *;
+
+.right-col {
+    @include card($shadow: $shadow-right-col, $radius: $radius-lg, $padding: 16px 26px 30px);
+    gap: 22px;
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__title {
+        @include heading-lg($weight: $fw-semibold);
+        display: flex;
+        align-items: center;
+
+        img {
+            flex-shrink: 0;
+        }
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__avatar {
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    &__msg-body {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    &__msg-time {
+        font-size: 10px;
+        color: $text-muted;
+    }
+
+    &__task {
+        color: $text-accent;
+        @include link-interactive;
+    }
+}
+
+// 1. Секция «Сообщения»
+.messages-card {
+    gap: 0;
+    
+    .right-col__title {
+        gap: 12px;
+    }
+
+    .right-col__list {
+        gap: 0;
+    }
+
+    .right-col__item {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        padding: 20px 16px;
+        border-bottom: 1px solid $border-divider;
+    }
+
+    .right-col__avatar {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+// 2. Секция «Друзья»
+.friends-card {
+    .right-col__title {
+        gap: 12px;
+    }
+
+    .right-col__list {
+        gap: 7px;
+    }
+
+    .right-col__item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: $text-main;
+        @include link-interactive;
+    }
+
+    .right-col__avatar {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+// 3. Секция «Задачи»
+.tasks-card {
+    .right-col__title {
+        gap: 13px;
+    }
+
+    .right-col__list {
+        gap: 20px;
+    }
+}

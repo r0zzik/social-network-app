@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СоцСеть</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <!-- ХЭДЕР -->
+    <header class="header">
+        <div class="header__inner">
+            <a href="#" class="header__logo">СоцСеть</a>
+
+            <!-- Скрытый чекбокс и кнопка-бургер для мобильных -->
+            <input type="checkbox" id="burger-toggle" class="header__checkbox" hidden>
+            <label for="burger-toggle" class="header__burger" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            
+            <nav class="header__nav">
+                <a href="#" class="header__link">
+                    <img src="./img/icon-home.png" alt="" class="header__icon">
+                    <span>Главная</span>
+                </a>
+                <a href="#" class="header__link">
+                    <img src="./img/icon-user.png" alt="" class="header__icon">
+                    <span>Профиль</span>
+                </a>
+                <a href="#" class="header__link">
+                    <img src="./img/icon-envelope.png" alt="" class="header__icon">
+                    <span>Сообщения</span>
+                </a>
+                <a href="#" class="header__link">
+                    <img src="./img/icon-settings.png" alt="" class="header__icon">
+                    <span>Настройки</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="main__container">
+
+            <!-- ЛЕВАЯ КОЛОНКА -->
+            <aside class="left-col">
+                <!-- Секция профиля -->
+                <section class="profile-card">
+                    <div class="profile-card__top">
+                        <img src="./img/avatar-frog.png" alt="Аватар пользователя" class="profile-card__avatar">
+                        <h2 class="profile-card__name">Иван Иванов</h2>
+                    </div>
+                    <div class="profile-card__info">
+                        <p>Здесь отображается информация о пользователе.</p>
+                    </div>
+                </section>
+
+                <!-- Секция популярное -->
+                <section class="popular-card left-card">
+                    <h2 class="left-card__title">
+                        <img src="./img/icon-fire.png" alt="" width="34" height="34">
+                        <span>Популярное</span>
+                    </h2>
+                    <div class="left-card__list">
+                        <div class="left-card__item"><p>Тема 1</p></div>
+                        <div class="left-card__item"><p>Тема 2</p></div>
+                        <div class="left-card__item"><p>Тема 3</p></div>
+                    </div>
+                </section>
+
+                <!-- Секция уведомления -->
+                <section class="notifications-card left-card">
+                    <h2 class="left-card__title">
+                        <img src="./img/icon-notification.png" alt="" width="34" height="34">
+                        <span>Уведомления</span>
+                    </h2>
+                    <div class="left-card__list">
+                        <div class="left-card__item"><p>Уведомление 1</p></div>
+                        <div class="left-card__item"><p>Уведомление 2</p></div>
+                        <div class="left-card__item"><p>Уведомление 3</p></div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- ЛЕНТА НОВОСТЕЙ -->
+            <section class="feed">
+                <article class="post">Это пост в ленте новостей.</article>
+                <article class="post">Еще один пост в ленте новостей.</article>
+            </section>
+
+            <!-- ПРАВАЯ КОЛОНКА -->
+            <aside class="right-col">
+
+                <!-- Сообщения -->
+                <section class="messages-card right-col__section">
+                    <h2 class="right-col__title">
+                        <img src="./img/icon-letter.png" alt="" width="32" height="32">
+                        <span>Сообщения</span>
+                    </h2>
+                    <div class="right-col__list">
+                        <div class="right-col__item">
+                            <img src="./img/avatar-friend1.png" alt="" class="right-col__avatar">
+                            <div class="right-col__msg-body">
+                                <p class="right-col__msg-text">Это сообщение от пользователя.</p>
+                                <time class="right-col__msg-time">10:00</time>
+                            </div>
+                        </div>
+
+                        <div class="right-col__item">
+                            <img src="./img/avatar-friend2.png" alt="" class="right-col__avatar">
+                            <div class="right-col__msg-body">
+                                <p class="right-col__msg-text">Еще одно сообщение от пользователя</p>
+                                <time class="right-col__msg-time">10:05</time>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Друзья -->
+                <section class="friends-card right-col__section">
+                    <h2 class="right-col__title">
+                        <img src="./img/icon-user-groups.png" alt="" width="36" height="36">
+                        <span>Друзья</span>
+                    </h2>
+                    <div class="right-col__list">
+                        <a href="#" class="right-col__item">
+                            <img src="./img/avatar-friend1.png" alt="" class="right-col__avatar">
+                            <span>Друг 1</span>
+                        </a>
+                        <a href="#" class="right-col__item">
+                            <img src="./img/avatar-friend2.png" alt="" class="right-col__avatar">
+                            <span>Друг 2</span>
+                        </a>
+                        <a href="#" class="right-col__item">
+                            <img src="./img/avatar-friend3.png" alt="" class="right-col__avatar">
+                            <span>Друг 3</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Задачи -->
+                <section class="tasks-card right-col__section">
+                    <h2 class="right-col__title">
+                        <img src="./img/icon-to-do.png" alt="" width="34" height="34">
+                        <span>Задачи</span>
+                    </h2>
+                    <div class="right-col__list">
+                        <a href="#" class="right-col__task">Задача 1</a>
+                        <a href="#" class="right-col__task">Задача 2</a>
+                        <a href="#" class="right-col__task">Задача 3</a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
