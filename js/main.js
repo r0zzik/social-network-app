@@ -74,4 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
             settingsModal.classList.remove('is-open');
         }
     });
+
+        // 6. Сворачивание карточек-аккордеонов на мобилке
+    document.querySelectorAll('.left-card__title, .right-col__title').forEach(title => {
+        title.addEventListener('click', () => {
+            const card = title.closest('.left-card, .right-col__section');
+            if (card) card.classList.toggle('is-open');
+        });
+    });
+
 });
+

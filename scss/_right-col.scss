@@ -20,6 +20,12 @@
         svg {
             flex-shrink: 0;
         }
+
+        .accordion-arrow {
+            display: none; // на десктопе стрелка не нужна
+            margin-left: auto; // прижимает уголок к правому краю
+            transition: transform 0.25s ease;
+        }
     }
 
     &__list {

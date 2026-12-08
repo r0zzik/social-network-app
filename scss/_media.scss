@@ -1,14 +1,25 @@
 @use 'vars' as *;
 @use 'mixins' as *;
 
-// 1. Планшеты (до 1024px): 2 колонки сверху, правая внизу на всю ширину
+// 1. Планшеты (до 1024px): 2 колонки: левая слева сверху, правая слева внизу, фидс на всю высоту
 @media (max-width: 1024px) {
     .main__container {
         grid-template-columns: 330px 1fr;
     }
 
+    .left-col {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
     .right-col {
-        grid-column: 1 / -1; // растягивается на всю ширину сетки снизу
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .feed {
+        grid-column: 2;
+        grid-row: 1 / 4;
     }
 }
 
@@ -73,5 +84,51 @@
         &__container {
             grid-template-columns: 1fr;
         }
+    }
+
+    .left-col,
+    .right-col,
+    .feed {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .right-col {
+        order: 2;
+    }
+
+    .left-col  {
+        order: 1;
+    }
+
+    .feed      {
+        order: 3;
+    }
+
+    .left-card__title,
+    .right-col__title {
+        cursor: pointer;
+        user-select: none;
+
+        .accordion-arrow {
+            display: block; // показываем стрелку на мобилке
+        }
+    }
+
+    // По умолчанию списки на мобилке свёрнуты
+    .left-card__list,
+    .right-col__list {
+        display: none;
+    }
+
+    // Когда карточка открыта — показываем список и крутим стрелку вверх
+    .left-card.is-open .left-card__list,
+    .right-col__section.is-open .right-col__list {
+        display: flex;
+    }
+
+    .left-card.is-open .accordion-arrow,
+    .right-col__section.is-open .accordion-arrow {
+        transform: rotate(180deg);
     }
 }
