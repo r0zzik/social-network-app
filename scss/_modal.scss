@@ -1,6 +1,8 @@
 @use 'vars' as *;
 @use 'mixins' as *;
 
+// СМЕНА ЦВЕТОВОЙ ТЕМЫ
+
 .modal {
     position: fixed;
     inset: 0;
@@ -115,5 +117,193 @@
 
     &.is-active {
         box-shadow: 0 0 0 2px $bg-card, 0 0 0 4px $text-accent;
+    }
+}
+
+// РЕДАКТИРОВАНИЕ ПРОФИЛЯ
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    &__label {
+        font-weight: $fw-medium;
+    }
+
+    &__input {
+        width: 100%;
+        padding: $space-sm $space-md;
+        border-radius: $radius-sm;
+        border: 1px solid $border-divider;
+        background-color: $bg-main;
+        color: $text-main;
+        font-family: $font-main;
+        font-size: $fs-base;
+        transition: border-color 0.2s ease;
+
+        &:focus {
+            outline: none;
+            border-color: $text-accent;
+        }
+    }
+
+    &__textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+}
+
+.avatar-picker {
+    display: flex;
+    gap: $space-sm;
+
+    &__btn {
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        background: none;
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        &:hover {
+            transform: scale(1.06);
+        }
+
+        &.is-active {
+            box-shadow: 0 0 0 2px $bg-card, 0 0 0 4px $text-accent;
+        }
+    }
+}
+
+.btn-primary {
+    @include btn-style($bg: $text-accent, $color: #FFFFFF, $border: $text-accent);
+    width: 100%;
+
+    @media (hover: hover) {
+        &:hover {
+            opacity: 0.9;
+            color: #FFFFFF;
+        }
+    }
+}
+
+// Всплывающая подсказка при наведении на ПК
+[data-tooltip] {
+    position: relative;
+
+    @media (hover: hover) {
+        &::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            padding: 6px 12px;
+            border-radius: $radius-sm;
+            background-color: $text-main;
+            color: $bg-card;
+            font-size: $fs-xs;
+            font-weight: $fw-medium;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 50;
+        }
+
+        &:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+}
+
+// Для ссылки в шапке подсказку показываем снизу, чтобы не обрезалась краем экрана
+.header__link[data-tooltip]::after {
+    bottom: auto;
+    top: calc(100% + 8px);
+}
+
+.avatar-upload {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    &__btn {
+        @include btn-style;
+        text-align: center;
+        display: block;
+    }
+}
+
+.cropper {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__box {
+        position: relative;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: $radius-sm;
+        background-color: #000;
+        user-select: none;
+        touch-action: none;
+
+        img {
+            display: block;
+            max-width: 100%;
+            max-height: 240px;
+            width: auto;
+            height: auto;
+            pointer-events: none;
+        }
+    }
+
+    &__circle {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55); // затемняет всё за пределами круга
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    &__zoom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-sm;
+        font-size: $fs-xs;
+        color: $text-muted;
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: $text-accent;
+        }
     }
 }

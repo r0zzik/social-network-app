@@ -42,7 +42,7 @@
                     </svg>
                     <span>Главная</span>
                 </a>
-                <a href="#" class="header__link">
+                <a href="#" class="header__link" data-modal-open="profile" data-tooltip="Редактировать профиль">
                     <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                         <circle cx="12" cy="7" r="4"/>
@@ -211,6 +211,55 @@
             </aside>
         </div>
     </main>
+
+    <!-- Модальное окно: Редактирование профиля -->
+    <div class="modal" id="modal-profile">
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__window">
+            <div class="modal__header">
+                <h2 class="modal__title">Профиль</h2>
+                <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
+            </div>
+
+            <form class="modal__body profile-form" id="profile-form">
+                <div class="settings-group">
+                    <div class="settings-group">
+                        <p class="settings-group__label">Поменять фотографию профиля</p>
+                        <div class="avatar-upload">
+                            <label class="avatar-upload__btn">
+                                <input type="file" id="input-avatar-file" accept="image/*" hidden>
+                                <span>Загрузить фото с компьютера</span>
+                            </label>
+
+                            <!-- Область кадрирования (появляется после выбора файла) -->
+                            <div class="cropper" id="avatar-cropper" hidden>
+                                <div class="cropper__box" id="cropper-box">
+                                    <img id="cropper-img" src="" alt="Предпросмотр">
+                                    <div class="cropper__circle" id="cropper-circle"></div>
+                                </div>
+                                <label class="cropper__zoom">
+                                    <span>Размер области:</span>
+                                    <input type="range" id="cropper-size" min="60" max="220" value="140">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="form-field">
+                    <span class="form-field__label">Имя и фамилия</span>
+                    <input type="text" class="form-field__input" id="input-name" maxlength="30" required>
+                </label>
+
+                <label class="form-field">
+                    <span class="form-field__label">О себе</span>
+                    <textarea class="form-field__input form-field__textarea" id="input-bio" rows="3" maxlength="120"></textarea>
+                </label>
+
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Модальное окно: Настройки -->
     <div class="modal" id="modal-settings">

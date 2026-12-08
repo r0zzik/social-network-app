@@ -12,6 +12,15 @@
     display: flex;
     flex-direction: column;
     gap: $space-lg;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    @media (hover: hover) {
+        &:hover {
+            border-color: $text-accent;
+        }
+    }
 
     &__top {
         display: flex;
