@@ -307,3 +307,17 @@
         }
     }
 }
+
+.btn-reset {
+    @include btn-style;
+    width: 100%;
+    color: $text-muted;
+    font-size: $fs-xs;
+
+    @media (hover: hover) {
+        &:hover {
+            border-color: $accent-red;
+            color: $accent-red;
+        }
+    }
+}

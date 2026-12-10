@@ -17,7 +17,8 @@
         grid-row: 2;
     }
 
-    .feed {
+    .feed,
+    .messages-view {
         grid-column: 2;
         grid-row: 1 / 4;
     }
@@ -78,6 +79,10 @@
 
 // 2. Телефоны (до 767px): все блоки друг под другом в один столбец
 @media (max-width: 767px) {
+    body {
+        overflow-y: scroll;
+    }
+
     .main {
         padding-top: $space-lg;
 
@@ -88,7 +93,8 @@
 
     .left-col,
     .right-col,
-    .feed {
+    .feed,
+    .messages-view {
         grid-column: auto;
         grid-row: auto;
     }
@@ -97,12 +103,17 @@
         order: 2;
     }
 
-    .left-col  {
+    .left-col {
         order: 1;
     }
 
-    .feed      {
+    .feed,
+    .messages-view {
         order: 3;
+    }
+
+    .feed {
+        padding-bottom: 0;
     }
 
     .left-card__title,

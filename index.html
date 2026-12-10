@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>СоцСеть</title>
+    <title>КлубОк — уютная социальная сеть</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,16 @@
     <!-- ХЭДЕР -->
     <header class="header">
         <div class="header__inner">
-            <a href="#" class="header__logo">СоцСеть</a>
+            <a href="#" class="header__logo" data-tooltip="КлубОк — уютная социальная сеть" data-view-btn="feed">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="11" r="8"/>
+                    <path d="M6.5 6.5c3.5 1 7.5 4 9.5 8"/>
+                    <path d="M5 12c4-1 9-1 13.5 1.5"/>
+                    <path d="M8.5 18c2-3 4.5-6.5 8-9"/>
+                    <path d="M12 19c1.5 2 4.5 2.5 7 1.5 1.5-.6 2.5-1.5 3-1"/>
+                </svg>
+                <span>КлубОк</span>
+            </a>
 
             <!-- Скрытый чекбокс и кнопка-бургер для мобильных -->
             <input type="checkbox" id="burger-toggle" class="header__checkbox" hidden>
@@ -35,7 +44,7 @@
             </label>
             
             <nav class="header__nav">
-                <a href="#" class="header__link">
+                <a href="#" class="header__link" class="header__link is-active" data-tooltip="Вернуться на главную" data-view-btn="feed">
                     <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                         <polyline points="9 22 9 12 15 12 15 22"/>
@@ -49,14 +58,14 @@
                     </svg>
                     <span>Профиль</span>
                 </a>
-                <a href="#" class="header__link">
+                <a href="#" class="header__link" data-tooltip="Личные сообщения" data-view-btn="messages">
                     <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect width="20" height="16" x="2" y="4" rx="2"/>
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                     </svg>
                     <span>Сообщения</span>
                 </a>
-                <a href="#" class="header__link" data-modal-open="settings">
+                <a href="#" class="header__link" data-modal-open="settings" data-tooltip="Сменить оформление">
                     <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -73,13 +82,16 @@
             <!-- ЛЕВАЯ КОЛОНКА -->
             <aside class="left-col">
                 <!-- Секция профиля -->
-                <section class="profile-card">
+                <section class="profile-card" data-modal-open="profile" data-tooltip="Редактировать профиль">
                     <div class="profile-card__top">
-                        <img src="./img/avatar-frog.png" alt="Аватар пользователя" class="profile-card__avatar">
-                        <h2 class="profile-card__name">Иван Иванов</h2>
+                        <img src="./img/avatar-user.png" alt="Аватар пользователя" class="profile-card__avatar">
+                        <div>
+                            <h2 class="profile-card__name">Екатерина Белова</h2>
+                            <p class="profile-card__nick">@zakat_i_latte</p>
+                        </div>
                     </div>
                     <div class="profile-card__info">
-                        <p>Здесь отображается информация о пользователе.</p>
+                        <p>Люблю утренний капучино, долгие прогулки с собакой и фотографировать закаты.</p>
                     </div>
                 </section>
 
@@ -94,10 +106,7 @@
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </h2>
-                    <div class="left-card__list">
-                        <div class="left-card__item"><p>Тема 1</p></div>
-                        <div class="left-card__item"><p>Тема 2</p></div>
-                        <div class="left-card__item"><p>Тема 3</p></div>
+                    <div class="left-card__list" id="popular-list">
                     </div>
                 </section>
 
@@ -113,25 +122,129 @@
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </h2>
-                    <div class="left-card__list">
-                        <div class="left-card__item"><p>Уведомление 1</p></div>
-                        <div class="left-card__item"><p>Уведомление 2</p></div>
-                        <div class="left-card__item"><p>Уведомление 3</p></div>
+                    <div class="left-card__list" id="notifications-list">
+                        <p class="left-card__notif">@mandarinoviy_bro оценил вашу фотографию</p>
+                        <p class="left-card__notif">@kofe_i_bulochki пригласила вас в кофейню</p>
+                        <p class="left-card__notif">@kot_v_korobke подписалась на ваши обновления</p>
                     </div>
                 </section>
             </aside>
 
             <!-- ЛЕНТА НОВОСТЕЙ -->
             <section class="feed">
-                <article class="post">Это пост в ленте новостей.</article>
-                <article class="post">Еще один пост в ленте новостей.</article>
+                <div class="feed__top">
+                    <button type="button" class="feed__add-btn" data-modal-open="post">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        <span>Добавить пост</span>
+                    </button>
+                </div>
+                <!-- Пост 1 (с картинкой и длинным текстом для кнопки «Читать далее») -->
+                <article class="post" id="post-1">
+                    <div class="post__header">
+                        <img src="./img/avatar-max.jpg" alt="Макс Ковалёв" class="post__avatar">
+                        <div class="post__meta">
+                            <h3 class="post__author">Макс Ковалёв <span class="post__nick">@mandarinoviy_bro</span></h3>
+                            <time class="post__time">Сегодня в 12:30</time>
+                        </div>
+                    </div>
+                    <div class="post__body">
+                        <p class="post__text is-clamped">
+                            Решил в субботу встать пораньше, чтобы сходить на утренний рынок за свежими овощами и успеть переделать все домашние дела до обеда. В итоге накупил три пакета мандаринов, встретил старого знакомого, проболтал с ним два часа за кофе и вернулся домой только к вечеру. Планирование — явно не моя сильная сторона!
+                        </p>
+                        <button type="button" class="post__more-btn">Читать далее</button>
+                    </div>
+                    <img src="./img/post-coffee.jpg" alt="Утренний кофе и круассаны" class="post__image">
+                    <div class="post__footer">
+                        <button type="button" class="post__like-btn" aria-label="Нравится">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>24</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Пост 2 -->
+                <article class="post" id="post-2">
+                    <div class="post__header">
+                        <img src="./img/avatar-dasha.jpg" alt="Даша Морозова" class="post__avatar">
+                        <div class="post__meta">
+                            <h3 class="post__author">Даша Морозова <span class="post__nick">@kot_v_korobke</span></h3>
+                            <time class="post__time">Вчера в 19:15</time>
+                        </div>
+                    </div>
+                    <div class="post__body">
+                        <p class="post__text is-clamped">
+                            Купила коту дорогущую мягкую лежанку с ортопедическим матрасом, плюшевыми бортиками и игрушкой на верёвочке. Долго выбирала цвет под интерьер комнаты, ждала доставку три дня. Угадайте, где он спит теперь? Правильно, в пустой картонной коробке из-под этой лежанки, а саму лежанку демонстративно обходит стороной 🐾📦
+                        </p>
+                        <button type="button" class="post__more-btn">Читать далее</button>
+                    </div>
+                    <img src="./img/post-cat.jpg" alt="Рыжий кот в коробке" class="post__image">
+                    <div class="post__footer">
+                        <button type="button" class="post__like-btn is-liked" aria-label="Нравится">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>42</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Пост 3 -->
+                <article class="post" id="post-3">
+                    <div class="post__header">
+                        <img src="./img/avatar-alina.jpg" alt="Алина Соколова" class="post__avatar">
+                        <div class="post__meta">
+                            <h3 class="post__author">Алина Соколова <span class="post__nick">@kofe_i_bulochki</span></h3>
+                            <time class="post__time">6 декабря в 16:40</time>
+                        </div>
+                    </div>
+                    <div class="post__body">
+                        <p class="post__text is-clamped">
+                            Каждый декабрь торжественно даю себе слово купить все подарки заранее, без суеты, пробок и бесконечных очередей в магазинах. И каждый год ровно 30 декабря вечером бегаю по торговому центру с выпученными глазами в поисках хоть какой-нибудь гирлянды и упаковочной бумаги 🎄✨
+                        </p>
+                        <button type="button" class="post__more-btn">Читать далее</button>
+                    </div>
+                    <div class="post__footer">
+                        <button type="button" class="post__like-btn" aria-label="Нравится">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>19</span>
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- СООБЩЕНИЯ (заменяет ленту при переходе в раздел) -->
+            <section class="messages-view" id="messages-view" hidden>
+                <div class="messages-view__header">
+                    <h2 class="messages-view__title" id="messages-view-title">Сообщения</h2>
+                    <button type="button" class="modal__close" data-view-btn="feed" aria-label="Закрыть">&times;</button>
+                </div>
+
+                <!-- Список диалогов -->
+                <div class="dialogs-list" id="dialogs-list"></div>
+
+                <!-- Открытый чат с конкретным другом -->
+                <div class="chat-box" id="chat-box" hidden>
+                    <button type="button" class="chat-box__back" id="chat-back-btn">← Назад к диалогам</button>
+                    <div class="chat-box__history" id="chat-history"></div>
+                    <form class="chat-box__form" id="chat-form" autocomplete="off">
+                        <textarea class="form-field__input form-field__textarea" id="chat-input" rows="2" placeholder="Напишите сообщение..."></textarea>
+                        <button type="submit" class="chat-box__send">Отправить</button>
+                    </form>
+                </div>
             </section>
 
             <!-- ПРАВАЯ КОЛОНКА -->
             <aside class="right-col">
 
                 <!-- Сообщения -->
-                <section class="messages-card right-col__section">
+                <section class="messages-card right-col__section" data-tooltip="Открыть все сообщения">
                     <h2 class="right-col__title">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -143,18 +256,26 @@
                     </h2>
                     <div class="right-col__list">
                         <div class="right-col__item">
-                            <img src="./img/avatar-friend1.png" alt="" class="right-col__avatar">
+                            <img src="./img/avatar-alina.jpg" alt="" class="right-col__avatar">
                             <div class="right-col__msg-body">
-                                <p class="right-col__msg-text">Это сообщение от пользователя.</p>
-                                <time class="right-col__msg-time">10:00</time>
+                                <p class="right-col__msg-text">Пойдём сегодня вечером в новую кофейню на углу? Говорят, там нереальные круассаны 🥐</p>
+                                <time class="right-col__msg-time">14:15</time>
                             </div>
                         </div>
 
                         <div class="right-col__item">
-                            <img src="./img/avatar-friend2.png" alt="" class="right-col__avatar">
+                            <img src="./img/avatar-max.jpg" alt="" class="right-col__avatar">
                             <div class="right-col__msg-body">
-                                <p class="right-col__msg-text">Еще одно сообщение от пользователя</p>
-                                <time class="right-col__msg-time">10:05</time>
+                                <p class="right-col__msg-text">Слушай, а ты во сколько завтра выезжаешь за город? Я термосы с чаем уже собрал</p>
+                                <time class="right-col__msg-time">11:42</time>
+                            </div>
+                        </div>
+
+                        <div class="right-col__item">
+                            <img src="./img/avatar-dasha.jpg" alt="" class="right-col__avatar">
+                            <div class="right-col__msg-body">
+                                <p class="right-col__msg-text">Барсик опять скинул цветок с подоконника и сделал вид, что это не он 😅</p>
+                                <time class="right-col__msg-time">Вчера</time>
                             </div>
                         </div>
                     </div>
@@ -176,16 +297,16 @@
                     </h2>
                     <div class="right-col__list">
                         <a href="#" class="right-col__item">
-                            <img src="./img/avatar-friend1.png" alt="" class="right-col__avatar">
-                            <span>Друг 1</span>
+                            <img src="./img/avatar-alina.jpg" alt="" class="right-col__avatar">
+                            <span>Алина Соколова</span>
                         </a>
                         <a href="#" class="right-col__item">
-                            <img src="./img/avatar-friend2.png" alt="" class="right-col__avatar">
-                            <span>Друг 2</span>
+                            <img src="./img/avatar-max.jpg" alt="" class="right-col__avatar">
+                            <span>Макс Ковалёв</span>
                         </a>
                         <a href="#" class="right-col__item">
-                            <img src="./img/avatar-friend3.png" alt="" class="right-col__avatar">
-                            <span>Друг 3</span>
+                            <img src="./img/avatar-dasha.jpg" alt="" class="right-col__avatar">
+                            <span>Даша Морозова</span>
                         </a>
                     </div>
                 </section>
@@ -211,6 +332,33 @@
             </aside>
         </div>
     </main>
+
+    <!-- Модальное окно: Новый пост -->
+    <div class="modal" id="modal-post">
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__window">
+            <div class="modal__header">
+                <h2 class="modal__title">Новый пост</h2>
+                <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
+            </div>
+
+            <form class="modal__body" id="post-form">
+                <label class="form-field">
+                    <span class="form-field__label">Что нового?</span>
+                    <textarea class="form-field__input form-field__textarea" id="post-text-input" rows="4" placeholder="Поделитесь историей или мыслями..." required></textarea>
+                </label>
+
+                <div class="avatar-upload">
+                    <label class="avatar-upload__btn">
+                        <input type="file" id="post-image-input" accept="image/*" hidden>
+                        <span id="post-file-label">Прикрепить фотографию</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">Опубликовать</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Модальное окно: Редактирование профиля -->
     <div class="modal" id="modal-profile">
@@ -252,6 +400,11 @@
                 </label>
 
                 <label class="form-field">
+                    <span class="form-field__label">Никнейм</span>
+                    <input type="text" class="form-field__input" id="input-nick" placeholder="@ваш_ник" maxlength="25" required>
+                </label>
+
+                <label class="form-field">
                     <span class="form-field__label">О себе</span>
                     <textarea class="form-field__input form-field__textarea" id="input-bio" rows="3" maxlength="120"></textarea>
                 </label>
@@ -288,6 +441,10 @@
                         <button type="button" class="color-dot color-dot--red" data-set-accent="red" aria-label="Красный"></button>
                         <button type="button" class="color-dot color-dot--green" data-set-accent="green" aria-label="Зелёный"></button>
                     </div>
+                </div>
+                <div class="settings-group">
+                    <p class="settings-group__label">Данные приложения</p>
+                    <button type="button" class="btn-reset" id="reset-storage-btn">Сбросить все настройки и посты</button>
                 </div>
             </div>
         </div>

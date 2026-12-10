@@ -40,6 +40,17 @@
         @include heading-lg($color: $text-main, $weight: $fw-medium);
         overflow-wrap: break-word;
     }
+
+    &__nick {
+        font-size: $fs-xs;
+        font-weight: $fw-medium;
+        color: $text-accent;
+        margin-top: 4px;
+    }
+
+    &__info {
+        text-align: center;
+    }
 }
 
 .left-card {
@@ -73,5 +84,62 @@
     &__link {
         color: $text-accent;
         @include link-interactive;
+    }
+
+    &__popular-body {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0; // нужно, чтобы многоточие не вылезало за край
+    }
+
+    &__popular-item {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        color: $text-main;
+        @include link-interactive;
+    }
+
+    &__popular-thumb {
+        width: 48px;
+        height: 48px;
+        border-radius: $radius-sm;
+        object-fit: cover;
+        flex-shrink: 0;
+        background-color: $bg-main;
+        color: $text-accent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__popular-nick {
+        font-size: $fs-xs;
+        font-weight: $fw-semibold;
+        color: $text-accent;
+    }
+
+    &__popular-text {
+        font-size: $fs-xs;
+        line-height: 1.35;
+        @include text-clamp(2);
+    }
+
+    &__notif-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__notif {
+        font-size: $fs-xs;
+        line-height: 1.35;
+        color: $text-main;
+    }
+
+    &__notif-time {
+        font-size: 11px;
+        color: $text-muted;
     }
 }

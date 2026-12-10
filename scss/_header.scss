@@ -19,8 +19,22 @@
     }
 
     &__logo {
+        display: inline-flex;
+        align-items: center;
+        gap: $space-xs;
         @include heading-lg;
         @include link-interactive;
+    }
+
+    &__logo[data-tooltip]::after {
+        bottom: auto;
+        top: calc(100% + 8px);
+        left: 0;
+        transform: translateY(-4px);
+    }
+
+    &__logo[data-tooltip]:hover::after {
+        transform: translateY(0);
     }
 
     &__nav {

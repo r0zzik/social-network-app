@@ -9,6 +9,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: $font-main;
     font-size: $fs-base;
@@ -35,6 +39,7 @@ body {
 
 .left-col,
 .feed,
+.messages-view,
 .right-col {
     display: flex;
     flex-direction: column;
