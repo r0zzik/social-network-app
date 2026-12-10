@@ -296,17 +296,26 @@
                         </svg>
                     </h2>
                     <div class="right-col__list">
-                        <a href="#" class="right-col__item">
-                            <img src="./img/avatar-alina.jpg" alt="" class="right-col__avatar">
-                            <span>Алина Соколова</span>
+                        <a href="#" class="right-col__item" data-friend-id="alina" data-tooltip="Открыть профиль">
+                            <img src="./img/avatar-alina.jpg" alt="Алина Соколова" class="right-col__avatar">
+                            <div class="friends-card__info">
+                                <span class="friends-card__name">Алина Соколова</span>
+                                <span class="friends-card__nick">@kofe_i_bulochki</span>
+                            </div>
                         </a>
-                        <a href="#" class="right-col__item">
-                            <img src="./img/avatar-max.jpg" alt="" class="right-col__avatar">
-                            <span>Макс Ковалёв</span>
+                        <a href="#" class="right-col__item" data-friend-id="max" data-tooltip="Открыть профиль">
+                            <img src="./img/avatar-max.jpg" alt="Макс Ковалёв" class="right-col__avatar">
+                            <div class="friends-card__info">
+                                <span class="friends-card__name">Макс Ковалёв</span>
+                                <span class="friends-card__nick">@mandarinoviy_bro</span>
+                            </div>
                         </a>
-                        <a href="#" class="right-col__item">
-                            <img src="./img/avatar-dasha.jpg" alt="" class="right-col__avatar">
-                            <span>Даша Морозова</span>
+                        <a href="#" class="right-col__item" data-friend-id="dasha" data-tooltip="Открыть профиль">
+                            <img src="./img/avatar-dasha.jpg" alt="Даша Морозова" class="right-col__avatar">
+                            <div class="friends-card__info">
+                                <span class="friends-card__name">Даша Морозова</span>
+                                <span class="friends-card__nick">@kot_v_korobke</span>
+                            </div>
                         </a>
                     </div>
                 </section>
@@ -323,15 +332,69 @@
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </h2>
-                    <div class="right-col__list">
-                        <a href="#" class="right-col__task">Задача 1</a>
-                        <a href="#" class="right-col__task">Задача 2</a>
-                        <a href="#" class="right-col__task">Задача 3</a>
+                    <div class="right-col__list" id="tasks-list">
+                        <button type="button" class="right-col__task" data-task-id="task-theme">
+                            <svg class="right-col__task-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect class="task-box-full" x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <path class="task-box-cut" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                <polyline class="task-check" points="9 11 12 14 22 4"/>
+                            </svg>
+                            <span>Переключить тему или цвет акцента в настройках</span>
+                        </button>
+                        <button type="button" class="right-col__task" data-task-id="task-profile">
+                            <svg class="right-col__task-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect class="task-box-full" x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <path class="task-box-cut" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                <polyline class="task-check" points="9 11 12 14 22 4"/>
+                            </svg>
+                            <span>Обновить имя, ник или аватарку в профиле</span>
+                        </button>
+                        <button type="button" class="right-col__task" data-task-id="task-post">
+                            <svg class="right-col__task-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect class="task-box-full" x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <path class="task-box-cut" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                <polyline class="task-check" points="9 11 12 14 22 4"/>
+                            </svg>
+                            <span>Опубликовать свой первый пост на стене</span>
+                        </button>
+                        <button type="button" class="right-col__task" data-task-id="task-msg">
+                            <svg class="right-col__task-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect class="task-box-full" x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <path class="task-box-cut" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                <polyline class="task-check" points="9 11 12 14 22 4"/>
+                            </svg>
+                            <span>Ответить на сообщение в разделе «Сообщения»</span>
+                        </button>
                     </div>
                 </section>
             </aside>
         </div>
     </main>
+
+    <!-- МОДАЛЬНЫЕ ОКНА -->
+
+    <!-- Модальное окно: Профиль друга -->
+    <div class="modal" id="modal-friend">
+        <div class="modal__overlay" data-modal-close></div>
+        <div class="modal__window">
+            <div class="modal__header">
+                <h2 class="modal__title">Профиль друга</h2>
+                <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
+            </div>
+
+            <div class="modal__body friend-modal">
+                <div class="profile-card__top">
+                    <img src="" alt="" class="profile-card__avatar" id="friend-modal-avatar">
+                    <div>
+                        <h3 class="profile-card__name" id="friend-modal-name"></h3>
+                        <p class="profile-card__nick" id="friend-modal-nick"></p>
+                    </div>
+                </div>
+                <p class="friend-modal__bio" id="friend-modal-bio"></p>
+                <button type="button" class="btn-primary" id="friend-modal-msg-btn">Написать сообщение</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Модальное окно: Новый пост -->
     <div class="modal" id="modal-post">
@@ -342,7 +405,7 @@
                 <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
             </div>
 
-            <form class="modal__body" id="post-form">
+            <form class="modal__body" id="post-form" autocomplete="off">
                 <label class="form-field">
                     <span class="form-field__label">Что нового?</span>
                     <textarea class="form-field__input form-field__textarea" id="post-text-input" rows="4" placeholder="Поделитесь историей или мыслями..." required></textarea>
@@ -369,7 +432,7 @@
                 <button class="modal__close" type="button" data-modal-close aria-label="Закрыть">&times;</button>
             </div>
 
-            <form class="modal__body profile-form" id="profile-form">
+            <form class="modal__body profile-form" id="profile-form" autocomplete="off">
                 <div class="settings-group">
                     <div class="settings-group">
                         <p class="settings-group__label">Поменять фотографию профиля</p>
@@ -449,6 +512,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Модальное окно: Уведомление -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="./js/main.js"></script>
 </body>

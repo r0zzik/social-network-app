@@ -81,11 +81,6 @@
         gap: $space-lg;
     }
 
-    &__link {
-        color: $text-accent;
-        @include link-interactive;
-    }
-
     &__popular-body {
         display: flex;
         flex-direction: column;

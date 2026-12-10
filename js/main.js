@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const tasksListEl = document.getElementById('tasks-list');
+    let completedTasks = JSON.parse(localStorage.getItem('social_tasks')) || [];
+
     const html = document.documentElement;
-    const settingsModal = document.getElementById('modal-settings');
     const burgerCheckbox = document.getElementById('burger-toggle');
 
     const themeBtns = document.querySelectorAll('[data-set-theme]');
@@ -41,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const currentAccent = localStorage.getItem('social_accent') || 'blue';
             localStorage.setItem('social_theme', newTheme);
             applyAppearance(newTheme, currentAccent);
+            completeTask('task-theme');
         });
     });
 
@@ -51,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const currentTheme = localStorage.getItem('social_theme') || 'light';
             localStorage.setItem('social_accent', newAccent);
             applyAppearance(currentTheme, newAccent);
+            completeTask('task-theme');
         });
     });
 
@@ -239,17 +243,32 @@ document.addEventListener('DOMContentLoaded', () => {
         fileInput.value = '';
         addNotification('Вы обновили профиль');
         renderUserPosts();
+        completeTask('task-profile');
         document.getElementById('modal-profile').classList.remove('is-open');
     });
 
     // 8. Уведомления (3 последних события)
     const notifListEl = document.getElementById('notifications-list');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
     const defaultNotifs = [
         { text: '@mandarinoviy_bro оценил вашу фотографию', time: '12:45' },
         { text: '@kofe_i_bulochki пригласила вас в кофейню', time: '10:20' },
         { text: '@kot_v_korobke подписалась на ваши обновления', time: 'Вчера' }
     ];
     let notifications = JSON.parse(localStorage.getItem('social_notifs_v2')) || defaultNotifs;
+
+    function showToast(text) {
+        if (!toastEl) return;
+        toastEl.textContent = text;
+        toastEl.classList.add('is-visible');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toastEl.classList.remove('is-visible');
+        }, 3000);
+    }
 
     function renderNotifications() {
         if (!notifListEl) return;
@@ -270,8 +289,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         notifications.unshift({ text, time: `Сегодня в ${hours}:${mins}` });
         notifications = notifications.slice(0, 3);
-        localStorage.setItem('social_notifsv2', JSON.stringify(notifications));
+        localStorage.setItem('social_notifs_v2', JSON.stringify(notifications));
         renderNotifications();
+        showToast(text);
     }
     renderNotifications();
 
@@ -424,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         addNotification('Вы опубликовали новый пост');
         renderUserPosts();
+        completeTask('task-post');
 
         postForm.reset();
         uploadedPostImage = '';
@@ -648,6 +669,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         localStorage.setItem('social_dialogs', JSON.stringify(dialogs));
         renderRightMessages();
+        completeTask('task-msg');
 
         chatInputEl.value = '';
         openChat(activeDialogId);
@@ -684,6 +706,92 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetPost) {
                 targetPost.scrollIntoView({ behavior: 'smooth' });
             }
+        });
+    }
+
+    // 11. Модалка профиля друга и интерактивные задачи
+    const friendsData = {
+        alina: {
+            name: 'Алина Соколова',
+            nick: '@kofe_i_bulochki',
+            avatar: './img/avatar-alina.jpg',
+            bio: 'Ищу самые вкусные круассаны в городе, коллекционирую красивые кружки и обожаю долгие прогулки.'
+        },
+        max: {
+            name: 'Макс Ковалёв',
+            nick: '@mandarinoviy_bro',
+            avatar: './img/avatar-max.jpg',
+            bio: 'Эксперт по мандаринам, выходным за городом и спонтанным поездкам с термосом.'
+        },
+        dasha: {
+            name: 'Даша Морозова',
+            nick: '@kot_v_korobke',
+            avatar: './img/avatar-dasha.jpg',
+            bio: 'Счастливая хозяйка рыжего кота Барсика. Знаю всё про уютные пледы и настольные игры.'
+        }
+    };
+
+    const friendModal = document.getElementById('modal-friend');
+    const friendMsgBtn = document.getElementById('friend-modal-msg-btn');
+    let selectedFriendId = null;
+
+    document.querySelectorAll('.friends-card .right-col__item').forEach(friendLink => {
+        friendLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            const id = friendLink.dataset.friendId;
+            const friend = friendsData[id];
+            if (!friend || !friendModal) return;
+
+            selectedFriendId = id;
+            document.getElementById('friend-modal-avatar').src = friend.avatar;
+            document.getElementById('friend-modal-name').textContent = friend.name;
+            document.getElementById('friend-modal-nick').textContent = friend.nick;
+            document.getElementById('friend-modal-bio').textContent = friend.bio;
+
+            friendModal.classList.add('is-open');
+        });
+    });
+
+    if (friendMsgBtn) {
+        friendMsgBtn.addEventListener('click', () => {
+            friendModal.classList.remove('is-open');
+            if (selectedFriendId) {
+                switchView('messages');
+                openChat(selectedFriendId);
+            }
+        });
+    }
+
+    // Интерактивный чеклист задач (зачёркивается автоматически или по клику)
+    function renderTasks() {
+        if (!tasksListEl) return;
+        tasksListEl.querySelectorAll('.right-col__task').forEach(taskBtn => {
+            taskBtn.classList.toggle('is-done', completedTasks.includes(taskBtn.dataset.taskId));
+        });
+    }
+
+    function completeTask(taskId) {
+        if (!completedTasks.includes(taskId)) {
+            completedTasks.push(taskId);
+            localStorage.setItem('social_tasks', JSON.stringify(completedTasks));
+            renderTasks();
+        }
+    }
+
+    if (tasksListEl) {
+        renderTasks();
+        tasksListEl.addEventListener('click', (e) => {
+            const taskBtn = e.target.closest('.right-col__task');
+            if (!taskBtn) return;
+
+            const id = taskBtn.dataset.taskId;
+            if (completedTasks.includes(id)) {
+                completedTasks = completedTasks.filter(item => item !== id);
+            } else {
+                completedTasks.push(id);
+            }
+            localStorage.setItem('social_tasks', JSON.stringify(completedTasks));
+            renderTasks();
         });
     }
 });
