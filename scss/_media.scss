@@ -55,6 +55,10 @@
             transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
         }
 
+        &__link[data-tooltip]::after {
+            display: none; // в мобильном меню тултипы не нужны
+        }
+
         // Когда чекбокс нажат — плавно показываем меню
         &__checkbox:checked ~ &__nav {
             opacity: 1;
@@ -113,7 +117,7 @@
     }
 
     .feed {
-        padding-bottom: 0;
+        padding-bottom: 65vh;
     }
 
     .left-card__title,
@@ -141,5 +145,17 @@
     .left-card.is-open .accordion-arrow,
     .right-col__section.is-open .accordion-arrow {
         transform: rotate(180deg);
+    }
+
+    .profile-card__name,
+    .left-card__title,
+    .right-col__title,
+    .messages-view__title,
+    .modal__title {
+        font-size: 20px;
+    }
+
+    .post {
+        scroll-margin-top: 76px;
     }
 }

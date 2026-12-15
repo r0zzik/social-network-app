@@ -929,6 +929,8 @@ body {
   position: relative;
   width: 100%;
   max-width: 400px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   background-color: var(--bg-card);
   border-radius: 20px;
   padding: 24px;
@@ -1319,6 +1321,9 @@ body {
     transform: translateY(-10px);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
   }
+  .header__link[data-tooltip]::after {
+    display: none;
+  }
   .header__checkbox:checked ~ .header__nav {
     opacity: 1;
     visibility: visible;
@@ -1362,7 +1367,7 @@ body {
     order: 3;
   }
   .feed {
-    padding-bottom: 0;
+    padding-bottom: 65vh;
   }
   .left-card__title,
   .right-col__title {
@@ -1384,5 +1389,15 @@ body {
   .left-card.is-open .accordion-arrow,
   .right-col__section.is-open .accordion-arrow {
     transform: rotate(180deg);
+  }
+  .profile-card__name,
+  .left-card__title,
+  .right-col__title,
+  .messages-view__title,
+  .modal__title {
+    font-size: 20px;
+  }
+  .post {
+    scroll-margin-top: 76px;
   }
 }/*# sourceMappingURL=main.css.map */
