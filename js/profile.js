@@ -1,4 +1,4 @@
-import { addNotification, completeTask } from './tasks.js';
+import { addNotification, completeTask, showToast } from './tasks.js';
 import { renderUserPosts } from './feed.js';
 import { switchView, openChat } from './messages.js';
 
@@ -98,6 +98,11 @@ export function initProfile() {
     // Сохранение формы профиля
     profileForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        // Проверка что имя больше 2 символов
+        if (inputName.value.trim().length < 2) {
+            showToast('Введите имя (минимум 2 буквы)');
+            return;
+        }
         let nick = inputNick.value.trim() || defaultProfile.nick;
         if (!nick.startsWith('@')) nick = `@${nick}`;
         const updated = {
@@ -106,6 +111,7 @@ export function initProfile() {
             bio: inputBio.value.trim(),
             avatar: isNewPhoto ? getCroppedAvatar() : currentAvatarSrc
         };
+
         localStorage.setItem('social_profile', JSON.stringify(updated));
         renderProfile(updated);
         cropper.hidden = true; isNewPhoto = false; fileInput.value = '';

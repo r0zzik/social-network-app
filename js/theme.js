@@ -1,3 +1,4 @@
+// В tasks.js функция, которая зачёркивает задачи
 import { completeTask } from './tasks.js';
 
 export function initTheme() {
@@ -5,6 +6,7 @@ export function initTheme() {
     const themeBtns = document.querySelectorAll('[data-set-theme]');
     const accentBtns = document.querySelectorAll('[data-set-accent]');
 
+    // Меняем внешний вид страницы и подсвечиваем активные кнопки
     function applyAppearance(theme, accent) {
         theme === 'dark' ? html.setAttribute('data-theme', 'dark') : html.removeAttribute('data-theme');
         accent && accent !== 'blue' ? html.setAttribute('data-accent', accent) : html.removeAttribute('data-accent');

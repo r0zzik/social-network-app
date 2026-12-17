@@ -1,4 +1,4 @@
-import { addNotification, completeTask } from './tasks.js';
+import { addNotification, completeTask, showToast } from './tasks.js';
 import { defaultProfile } from './profile.js';
 import { switchView } from './messages.js';
 
@@ -99,6 +99,11 @@ export function initFeed() {
     // Публикация нового поста
     postForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        // Проверка что текст поста не пустой
+        if (postTextInput.value.trim() === '') {
+            showToast('Напишите текст поста!');
+            return;
+        }
         const now = new Date();
         userPosts.unshift({
             id: `post-${Date.now()}`,
