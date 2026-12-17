@@ -55,6 +55,9 @@ body {
   background-color: var(--bg-main);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
+body:has(.modal.is-open) {
+  overflow: hidden;
+}
 
 .main {
   padding: 24px 0 40px;

@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderPopular();
     }
 
-    // Блок «Популярное»: 3 самых верхних поста с ником автора и превью
+    // БЛОК ПОПУЛЯРНОЕ: 3 самых верхних поста с ником автора и превью
     function renderPopular() {
         if (!popularListEl) return;
         const posts = Array.from(feedEl.querySelectorAll('.post')).slice(0, 3);

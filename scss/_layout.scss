@@ -21,6 +21,10 @@ body {
     color: $text-main;
     background-color: $bg-main;
     transition: background-color 0.25s ease, color 0.25s ease;
+
+    &:has(.modal.is-open) {
+        overflow: hidden;
+    }
 }
 
 .main {
